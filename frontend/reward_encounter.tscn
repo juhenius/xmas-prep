@@ -1,0 +1,37 @@
+[gd_scene load_steps=4 format=3 uid="uid://dgs62dbsscxvq"]
+
+[ext_resource type="Script" uid="uid://dql3tyuoca451" path="res://encounter.gd" id="1_i8nml"]
+[ext_resource type="Texture2D" uid="uid://4qfoxv1d87x2" path="res://art/markers.png" id="2_25l0u"]
+[ext_resource type="Texture2D" uid="uid://s1t77tcruud8" path="res://art/present.png" id="2_hieeh"]
+
+[node name="Encounter" type="Node2D"]
+script = ExtResource("1_i8nml")
+
+[node name="Unlocked" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+visible = false
+scale = Vector2(0.12, 0.12)
+texture = ExtResource("2_hieeh")
+region_rect = Rect2(0, 0, 203, 233)
+
+[node name="Locked" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+scale = Vector2(0.12, 0.12)
+texture = ExtResource("2_hieeh")
+region_rect = Rect2(369, 1, 179, 242)
+
+[node name="Completed" type="Sprite2D" parent="."]
+unique_name_in_owner = true
+visible = false
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("2_25l0u")
+region_enabled = true
+region_rect = Rect2(192, 3, 183, 229)
+
+[node name="TextureButton" type="TextureButton" parent="."]
+offset_left = -60.0
+offset_top = -60.0
+offset_right = 60.0
+offset_bottom = 60.0
+
+[connection signal="pressed" from="TextureButton" to="." method="_on_texture_button_pressed"]

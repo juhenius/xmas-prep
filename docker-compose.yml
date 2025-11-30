@@ -1,0 +1,31 @@
+services:
+  server:
+    image: xmas-prep:latest
+    build: .
+    user: "node"
+    working_dir: /home/node/app
+    environment:
+      NODE_ENV: production
+      TZ: Europe/Helsinki
+      API_KEY: replace-me
+      START_DATE: "2025-01-01"
+    ports:
+      - "8095:3000"
+    volumes:
+      - /etc/timezone:/etc/timezone:ro
+      - /etc/localtime:/etc/localtime:ro
+      - ./data.json:/home/node/app/data.json
+    restart: unless-stopped
+    logging:
+      options:
+        max-size: "100M"
+  static:
+    image: nginx:stable-alpine
+    ports:
+      - "8096:80"
+    volumes:
+      - ./files:/usr/share/nginx/html:ro
+    restart: unless-stopped
+    logging:
+      options:
+        max-size: "50M"

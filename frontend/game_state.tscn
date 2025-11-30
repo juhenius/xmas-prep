@@ -1,0 +1,189 @@
+[gd_scene load_steps=5 format=3 uid="uid://bjfp7hocsfpdg"]
+
+[ext_resource type="Script" uid="uid://dpuj36qxqx2gk" path="res://game_state.gd" id="1_30ppg"]
+[ext_resource type="Texture2D" uid="uid://cqhewx3m2tvri" path="res://art/kenney_ui-pack-rpg-expansion/panel_brown.png" id="2_018ao"]
+[ext_resource type="Texture2D" uid="uid://b8pxgpvtwguvb" path="res://art/kenney_ui-pack-rpg-expansion/buttonLong_blue.png" id="3_8wmbl"]
+[ext_resource type="Texture2D" uid="uid://hrxk03f3urp2" path="res://art/kenney_ui-pack-rpg-expansion/buttonLong_blue_pressed.png" id="4_ww4ma"]
+
+[node name="GameState" type="Node2D"]
+script = ExtResource("1_30ppg")
+
+[node name="GetGameState" type="HTTPRequest" parent="."]
+
+[node name="SaveGameState" type="HTTPRequest" parent="."]
+
+[node name="PasswordView" type="Control" parent="."]
+unique_name_in_owner = true
+visible = false
+z_index = 10
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -512.0
+offset_top = -768.0
+offset_right = 512.0
+offset_bottom = 768.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="PasswordView"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+
+[node name="CenterContainer" type="CenterContainer" parent="PasswordView"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="NinePatchRect" type="NinePatchRect" parent="PasswordView/CenterContainer"]
+custom_minimum_size = Vector2(600, 300)
+layout_mode = 2
+texture = ExtResource("2_018ao")
+patch_margin_left = 10
+patch_margin_top = 10
+patch_margin_right = 10
+patch_margin_bottom = 10
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PasswordView/CenterContainer/NinePatchRect"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 100.0
+offset_right = -100.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Label" type="Label" parent="PasswordView/CenterContainer/NinePatchRect/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2627451, 0.2627451, 0.2627451, 1)
+theme_override_font_sizes/font_size = 32
+text = "PASSWORD"
+
+[node name="Password" type="LineEdit" parent="PasswordView/CenterContainer/NinePatchRect/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.5921569, 0.44313726, 0.2901961, 1)
+theme_override_font_sizes/font_size = 32
+context_menu_enabled = false
+emoji_menu_enabled = false
+shortcut_keys_enabled = false
+selecting_enabled = false
+deselect_on_focus_loss_enabled = false
+drag_and_drop_selection_enabled = false
+secret = true
+
+[node name="HBoxContainer" type="HBoxContainer" parent="PasswordView/CenterContainer/NinePatchRect/VBoxContainer"]
+layout_mode = 2
+alignment = 2
+
+[node name="TextureButton" type="TextureButton" parent="PasswordView/CenterContainer/NinePatchRect/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+texture_normal = ExtResource("3_8wmbl")
+texture_pressed = ExtResource("4_ww4ma")
+
+[node name="Label" type="Label" parent="PasswordView/CenterContainer/NinePatchRect/VBoxContainer/HBoxContainer/TextureButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.2627451, 0.2627451, 0.2627451, 1)
+theme_override_font_sizes/font_size = 28
+text = "LOGIN"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StartsView" type="Control" parent="."]
+unique_name_in_owner = true
+visible = false
+z_index = 10
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -512.0
+offset_top = -768.0
+offset_right = 512.0
+offset_bottom = 768.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="StartsView"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.59607846)
+
+[node name="CenterContainer" type="CenterContainer" parent="StartsView"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="NinePatchRect" type="NinePatchRect" parent="StartsView/CenterContainer"]
+custom_minimum_size = Vector2(600, 200)
+layout_mode = 2
+texture = ExtResource("2_018ao")
+patch_margin_left = 10
+patch_margin_top = 10
+patch_margin_right = 10
+patch_margin_bottom = 10
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="StartsView/CenterContainer/NinePatchRect"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 100.0
+offset_right = -100.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="Label" type="Label" parent="StartsView/CenterContainer/NinePatchRect/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2627451, 0.2627451, 0.2627451, 1)
+theme_override_font_sizes/font_size = 32
+text = "Adventure begins"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GameStartsLabel" type="Label" parent="StartsView/CenterContainer/NinePatchRect/VBoxContainer"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.2627451, 0.2627451, 0.2627451, 1)
+theme_override_font_sizes/font_size = 32
+text = "Game starts"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="text_submitted" from="PasswordView/CenterContainer/NinePatchRect/VBoxContainer/Password" to="." method="_on_keyboard_submit"]
+[connection signal="pressed" from="PasswordView/CenterContainer/NinePatchRect/VBoxContainer/HBoxContainer/TextureButton" to="." method="_on_submit"]

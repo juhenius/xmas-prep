@@ -1,0 +1,115 @@
+[gd_scene load_steps=11 format=3 uid="uid://chaxq63y525nt"]
+
+[ext_resource type="Script" uid="uid://dleu1ncd0bg7k" path="res://main.gd" id="1_7mycd"]
+[ext_resource type="Texture2D" uid="uid://cwix5354yqw5b" path="res://art/map.png" id="1_h2yge"]
+[ext_resource type="Texture2D" uid="uid://btv48ubyh4w45" path="res://art/dashed-line.png" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://cm30ggo32j5hx" path="res://encounter.tscn" id="2_h2yge"]
+[ext_resource type="PackedScene" uid="uid://bjfp7hocsfpdg" path="res://game_state.tscn" id="2_kek77"]
+[ext_resource type="Gradient" uid="uid://cgdd7qnnjcp4y" path="res://art/path_gradient.tres" id="4_272bh"]
+[ext_resource type="Script" uid="uid://cifqhlwetxqhv" path="res://path.gd" id="4_lquwl"]
+[ext_resource type="Script" uid="uid://cb35j8blectw8" path="res://storyline.gd" id="7_272bh"]
+[ext_resource type="PackedScene" uid="uid://b3j4xwmg4ilpn" path="res://encounter_view.tscn" id="8_5vw27"]
+[ext_resource type="PackedScene" uid="uid://dgs62dbsscxvq" path="res://reward_encounter.tscn" id="9_efxa6"]
+
+[node name="Main" type="Node2D"]
+script = ExtResource("1_7mycd")
+
+[node name="GameState" parent="." instance=ExtResource("2_kek77")]
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="Map" type="Sprite2D" parent="."]
+texture = ExtResource("1_h2yge")
+
+[node name="SideQuest" type="Node2D" parent="." node_paths=PackedStringArray("encounters", "rewards")]
+unique_name_in_owner = true
+script = ExtResource("7_272bh")
+encounters = [NodePath("SideEncounter01"), NodePath("SideEncounter02")]
+rewards = [NodePath("SideQuestReward")]
+speed_multiplier = 5.0
+metadata/_custom_type_script = "uid://cb35j8blectw8"
+
+[node name="Path" type="Line2D" parent="SideQuest"]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.5019608)
+position = Vector2(147, -787)
+points = PackedVector2Array(-195, 677, -168, 665, -138, 639, -110, 613, -78, 593, -43, 580, -5, 575, 33, 577, 91, 594, 152, 649)
+gradient = ExtResource("4_272bh")
+texture = ExtResource("1_ig7tw")
+texture_mode = 1
+script = ExtResource("4_lquwl")
+
+[node name="SideEncounter01" parent="SideQuest" instance=ExtResource("2_h2yge")]
+position = Vector2(58, -189)
+location = 0.3
+
+[node name="SideEncounter02" parent="SideQuest" instance=ExtResource("2_h2yge")]
+position = Vector2(191, -215)
+location = 0.65
+
+[node name="SideQuestReward" parent="SideQuest" instance=ExtResource("9_efxa6")]
+position = Vector2(302, -163)
+location = 0.99
+
+[node name="MainQuest" type="Node2D" parent="." node_paths=PackedStringArray("encounters", "rewards")]
+unique_name_in_owner = true
+script = ExtResource("7_272bh")
+encounters = [NodePath("MainEncounter01"), NodePath("MainEncounter02"), NodePath("MainEncounter03"), NodePath("MainEncounter04"), NodePath("MainEncounter05"), NodePath("MainEncounter06"), NodePath("MainEncounter07"), NodePath("MainEncounter08"), NodePath("MainEncounter09"), NodePath("MainEncounter10")]
+rewards = [NodePath("MainQuestReward")]
+
+[node name="Path" type="Line2D" parent="MainQuest"]
+modulate = Color(1, 1, 1, 0.5019608)
+points = PackedVector2Array(-214, 646, -172, 659, -135, 652, -105, 638, -65, 612, -27, 590, -1, 566, 11, 537, 10, 513, 0, 491, -23, 473, -97, 456, -121, 443, -135, 423, -131, 406, -114, 387, -89, 378, -45, 372, -1, 373, 47, 366, 106, 334, 126, 304, 128, 271, 110, 249, 75, 230, 14, 222, -63, 235, -138, 233, -183, 219, -200, 205, -212, 189, -213, 169, -201, 152, -190, 121, -212, 95, -246, 70, -258, 55, -264, 40, -233, 13, -191, 4, -103, 10, -38, 7, -4, -7, 18, -26, 23, -45, 17, -65, -47, -100, -104, -111, -146, -136, -168, -166, -225, -187, -257, -216, -252, -250, -206, -274, -147, -275, -88, -264, -44, -268, -6, -286, -8, -320, -53, -340, -96, -364, -99, -394, -81, -419, -37, -440, -1, -441, 46, -429, 92, -402, 136, -383, 182, -380, 216, -394, 234, -414, 248, -443)
+gradient = ExtResource("4_272bh")
+texture = ExtResource("1_ig7tw")
+texture_mode = 1
+script = ExtResource("4_lquwl")
+
+[node name="MainEncounter01" parent="MainQuest" instance=ExtResource("2_h2yge")]
+position = Vector2(9, 535)
+location = 0.09
+
+[node name="MainEncounter02" parent="MainQuest" instance=ExtResource("2_h2yge")]
+position = Vector2(-77, 372)
+location = 0.2
+
+[node name="MainEncounter03" parent="MainQuest" instance=ExtResource("2_h2yge")]
+position = Vector2(76, 227)
+location = 0.3
+
+[node name="MainEncounter04" parent="MainQuest" instance=ExtResource("2_h2yge")]
+position = Vector2(-151, 221)
+location = 0.38
+
+[node name="MainEncounter05" parent="MainQuest" instance=ExtResource("2_h2yge")]
+position = Vector2(-224, 4)
+location = 0.475
+
+[node name="MainEncounter06" parent="MainQuest" instance=ExtResource("2_h2yge")]
+position = Vector2(-52, -115)
+location = 0.6
+
+[node name="MainEncounter07" parent="MainQuest" instance=ExtResource("2_h2yge")]
+position = Vector2(-192, -177)
+location = 0.675
+
+[node name="MainEncounter08" parent="MainQuest" instance=ExtResource("2_h2yge")]
+position = Vector2(-63, -272)
+location = 0.775
+
+[node name="MainEncounter09" parent="MainQuest" instance=ExtResource("2_h2yge")]
+position = Vector2(-65, -434)
+location = 0.86
+
+[node name="MainEncounter10" parent="MainQuest" instance=ExtResource("2_h2yge")]
+position = Vector2(119, -397)
+location = 0.94
+
+[node name="MainQuestReward" parent="MainQuest" instance=ExtResource("9_efxa6")]
+position = Vector2(245, -445)
+location = 0.99
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="EncounterView" parent="CanvasLayer" instance=ExtResource("8_5vw27")]
+unique_name_in_owner = true

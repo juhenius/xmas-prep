@@ -1,0 +1,4 @@
+[gd_resource type="Gradient" format=3 uid="uid://cgdd7qnnjcp4y"]
+
+[resource]
+colors = PackedColorArray(0, 0.34509805, 0, 1, 0.9999991, 0.64175117, 0.5866534, 1)
